@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HappyWan (Wan 4.0) 45s Video Prompt Cookbook &amp; Credit Reference</title>
+    <meta
+      name="description"
+      content="Open-source prompt engineering cookbook, 3-beat 45-second pacing templates, per-second credit math, and ComfyUI / Wan 4.0 workflow notes for HappyWan AI video generation."
+    />
+    <meta property="og:title" content="HappyWan (Wan 4.0) 45s Video Prompt Cookbook" />
+    <meta
+      property="og:description"
+      content="Copy-ready 5s–45s text-to-video, image-to-video, and multi-reference prompts with native synchronized audio for Wan 4.0."
+    />
+    <meta property="og:type" content="website" />
+    <style>
+      :root {
+        --bg: #0b0c12;
+        --panel: #131520;
+        --border: #25283a;
+        --text: #eef0f7;
+        --muted: #9aa3ba;
+        --accent: #fb923c;
+        --accent-soft: rgba(251, 146, 60, 0.14);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+      }
+      .wrap {
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 40px 20px 80px;
+      }
+      header {
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 28px;
+        margin-bottom: 32px;
+      }
+      .badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        background: var(--accent-soft);
+        color: var(--accent);
+        border: 1px solid rgba(251, 146, 60, 0.35);
+      }
+      h1 {
+        font-size: 32px;
+        line-height: 1.25;
+        margin: 14px 0 12px;
+      }
+      h2 {
+        font-size: 21px;
+        margin: 36px 0 14px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--border);
+      }
+      h3 {
+        font-size: 16px;
+        margin: 0 0 8px;
+        color: #fff;
+      }
+      p { color: var(--muted); margin: 0 0 14px; }
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 14px;
+        margin: 18px 0 28px;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px;
+      }
+      .prompt-card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px;
+        margin-bottom: 14px;
+      }
+      .prompt-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 8px;
+      }
+      .meta {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      pre {
+        margin: 0;
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 13px;
+        color: #dde3f3;
+        background: #0d0f18;
+        border: 1px solid #1d2030;
+        border-radius: 8px;
+        padding: 12px;
+      }
+      button.copy {
+        background: var(--accent-soft);
+        color: var(--accent);
+        border: 1px solid rgba(251, 146, 60, 0.4);
+        border-radius: 8px;
+        padding: 5px 11px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button.copy:hover { background: rgba(251, 146, 60, 0.24); }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+        font-size: 14px;
+      }
+      th, td {
+        padding: 11px 14px;
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+      }
+      th { color: #fff; background: #171a29; }
+      td { color: var(--muted); }
+      footer {
+        margin-top: 48px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+        font-size: 13px;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <span class="badge">Wan 4.0 · Open Prompt Cookbook · Updated Dec 2026</span>
+        <h1>HappyWan (Wan 4.0) 45-Second Video Prompt Cookbook</h1>
+        <p>
+          Practical single-pass prompt structures, synchronized native audio patterns, and credit staging math for
+          directing 5s–45s AI video scenes with HappyWan Standard &amp; HappyWan Prime. Run these templates directly
+          in the <a href="https://happy-wan4.com">HappyWan 4.0 Browser Studio</a> or browse the
+          <a href="https://happy-wan4.com/ja">HappyWan 4.0 日本語スタジオ (Japanese)</a>.
+        </p>
+      </header>
+
+      <main>
+        <h2>Core Technical Guides &amp; Benchmarks</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Pricing &amp; Per-Second API Math</h3>
+            <p>
+              Compare exact 480P / 720P / 1080P credit costs, prototype-first 5s staging, and one-time credit packs in
+              the <a href="https://happy-wan4.com/guides/happywan-pricing-api-cost">per-second HappyWan pricing &amp; API credit breakdown</a>.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Open-Source &amp; ComfyUI Weights Status</h3>
+            <p>
+              Check current local VRAM requirements, Wan 2.2 local alternatives, and cloud API access in the
+              <a href="https://happy-wan4.com/guides/is-happywan-open-source-comfyui">HappyWan open-source &amp; ComfyUI weights guide</a>.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Long-Take Prompt Engineering</h3>
+            <p>
+              Full camera-verb glossary, dialogue lip-sync notation, and 3-beat pacing rules in the
+              <a href="https://happy-wan4.com/guides/happywan-prompt-guide">multi-beat 45s video prompt engineering guide</a>.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Model Comparisons</h3>
+            <p>
+              Review real production trade-offs in our
+              <a href="https://happy-wan4.com/compare/happywan-vs-seedance-2-5">HappyWan (Wan 4.0) vs Seedance 2.5 notes</a>
+              and <a href="https://happy-wan4.com/compare/happywan-vs-prime">HappyWan Standard vs Prime comparison</a>.
+            </p>
+          </article>
+        </div>
+
+        <h2>Copy-Ready Wan 4.0 Prompt Templates</h2>
+
+        <div class="prompt-card">
+          <div class="prompt-head">
+            <div>
+              <h3>1. 3-Beat 45-Second Continuous Cinema Sequence</h3>
+              <div class="meta">Model: HappyWan Standard · 16:9 · 720P · 45s · Native Audio ON</div>
+            </div>
+            <button class="copy" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <pre>Beat 1 (0–15s): Medium close-up inside the open rear cargo ramp of a hovering dropship descending through thunderclouds above a dark stormy ocean; a bareheaded female commander in matte-charcoal and white EVA armor speaks calmly with natural lip-sync: "Drop altitude locked. Moving in." Beat 2 (15–30s): Continuous steadicam tracks her striding down the steel ramp onto wet black basalt cliffs and sprinting along the storm ridge as turquoise waves explode behind her under jagged cyan lightning. Beat 3 (30–45s): She halts at the cliff overlook as a kilometer-tall obsidian ring-monolith rises from the sea igniting with golden rings and reverse-gravity waterfalls, pulling back continuously through clouds into a starry twilight sky. Synchronized turbine roar, dialogue, ocean surf, thunder, and soaring brass score.</pre>
+        </div>
+
+        <div class="prompt-card">
+          <div class="prompt-head">
+            <div>
+              <h3>2. High-Speed 1000fps Commercial Beverage Spot (I2V / T2V)</h3>
+              <div class="meta">Model: HappyWan Standard · 16:9 or 9:16 · 720P · 15s · Native Audio ON</div>
+            </div>
+            <button class="copy" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <pre>Ultra-high-speed 1000fps luxury commercial beverage shot on a pitch-black obsidian studio stage: sculpted crystal-clear ice cubes plunge into swirling amber espresso-tonic inside a faceted tumbler, launching gleaming liquid crowns and fine citrus mist backlit by warm golden rim light. Smooth 120-degree macro orbit transitioning to crisp hero packshot. Crisp ice clink, fizzy pour foley, and deep modern bass swell.</pre>
+        </div>
+
+        <div class="prompt-card">
+          <div class="prompt-head">
+            <div>
+              <h3>3. Native Dialogue Neo-Noir Train Scene</h3>
+              <div class="meta">Model: HappyWan Standard · 21:9 · 720P · 15s–30s · Native Dialogue ON</div>
+            </div>
+            <button class="copy" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <pre>Anamorphic 35mm neo-noir tracking shot inside a rain-streaked midnight commuter train glowing in warm tungsten and cyan city reflections. A detective in a damp wool overcoat checks the rain-beaded window, looks across the aisle, and says quietly in clear English: "We missed the last transfer — stay until the river crossing." Rhythmic rail clatter, soft rain against glass, and subtle cello underscore.</pre>
+        </div>
+
+        <div class="prompt-card">
+          <div class="prompt-head">
+            <div>
+              <h3>4. Multi-Reference Character Continuity Walk-and-Talk</h3>
+              <div class="meta">Model: HappyWan Standard (Multi-Reference) · 16:9 · 720P · 15s</div>
+            </div>
+            <button class="copy" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <pre>Continuous medium steadicam shot following the reference protagonist wearing an olive suede jacket and round amber glasses walking through a rain-dampened Kyoto side street at blue hour. She pauses beneath warm paper lanterns, turns smoothly toward the camera with a natural expression, and continues walking past glowing shopfronts. Natural ambient rain, distant temple bell, and soft footsteps on wet stone.</pre>
+        </div>
+
+        <div class="prompt-card">
+          <div class="prompt-head">
+            <div>
+              <h3>5. IMAX Iceland Aurora Aerial Establishing Take</h3>
+              <div class="meta">Model: HappyWan Prime · 16:9 · 1080P · 15s–30s · Native Audio ON</div>
+            </div>
+            <button class="copy" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <pre>Breathtaking IMAX low-altitude aerial shot skimming over volcanic black sand diamond beach in Iceland at twilight: translucent turquoise glacier ice blocks reflect vivid emerald aurora borealis rippling overhead while white Atlantic surf curls around the ice. Thunderous ocean surf, arctic wind rush, and atmospheric strings.</pre>
+        </div>
+
+        <h2>Staging &amp; Credit Budget Reference</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Workflow Stage</th>
+              <th>Model &amp; Settings</th>
+              <th>Rate (cr/s)</th>
+              <th>Total Credits</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Fast Prompt Framing Test</td>
+              <td>HappyWan Standard · 480P · 5s</td>
+              <td>12 cr/s</td>
+              <td>60 credits</td>
+            </tr>
+            <tr>
+              <td>Commercial Social Hook</td>
+              <td>HappyWan Standard · 720P · 5s</td>
+              <td>24 cr/s</td>
+              <td>120 credits</td>
+            </tr>
+            <tr>
+              <td>Multi-Shot Narrative Scene</td>
+              <td>HappyWan Standard · 720P · 15s</td>
+              <td>24 cr/s</td>
+              <td>360 credits</td>
+            </tr>
+            <tr>
+              <td>Full Uncut Cinema Take</td>
+              <td>HappyWan Standard · 720P · 45s</td>
+              <td>24 cr/s</td>
+              <td>1,080 credits</td>
+            </tr>
+            <tr>
+              <td>Optical Physics Hero Shot</td>
+              <td>HappyWan Prime · 720P · 15s</td>
+              <td>36 cr/s</td>
+              <td>540 credits</td>
+            </tr>
+          </tbody>
+        </table>
+      </main>
+
+      <footer>
+        Maintained on GitHub at
+        <a href="https://github.com/ShuanggeAI/happy-wan-4-video-prompt-cookbook">ShuanggeAI/happy-wan-4-video-prompt-cookbook</a>
+        · MIT License · Independent community prompt reference for Wan 4.0 creators.
+      </footer>
+    </div>
+
+    <script>
+      function copyPrompt(btn) {
+        var pre = btn.closest('.prompt-card').querySelector('pre');
+        navigator.clipboard.writeText(pre.textContent.trim()).then(function () {
+          var prev = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(function () { btn.textContent = prev; }, 1400);
+        });
+      }
+    </script>
+  </body>
+</html>
