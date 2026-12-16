@@ -1,5 +1,7 @@
 # HappyWan (Wan 4.0) Video Prompt Cookbook & Filmmaking Guide
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-shuanggeai-happy-wan-4-video-prompt-cookbook-3946a8d2/badge.svg)](https://www.tensorblock.co/mcp/servers/github-shuanggeai-happy-wan-4-video-prompt-cookbook-3946a8d2)
+
 A comprehensive, production-tested prompt engineering cookbook and directing handbook for **HappyWan (Wan 4.0)**, covering 1080p cinematic filmmaking, 45-second single-pass video generation, camera motion control, native synchronized audio, and character reference consistency.
 
 > Live browser studio: **[HappyWan 4.0 Video Generator](https://happy-wan4.com)** — generate up to 45s of 1080p AI video with native sound effects and audio.
